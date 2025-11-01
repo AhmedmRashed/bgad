@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* BEGAD Brand Colors */
+    --brand-red: 357 93% 45%; /* #E30613 */
+    --brand-black: 0 0% 12%; /* #1E1E1E */
+    --brand-light: 0 0% 97%; /* #F7F7F7 */
+    
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+
+    /* Primary = Brand Red */
+    --primary: 357 93% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary = Brand Black */
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 97%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 357 93% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 357 93% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients and effects */
+    --gradient-red: linear-gradient(135deg, hsl(357 93% 45%), hsl(357 93% 35%));
+    --gradient-dark: linear-gradient(135deg, hsl(0 0% 12%), hsl(0 0% 20%));
+    --shadow-red: 0 10px 40px -10px hsl(357 93% 45% / 0.4);
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.1);
+  }
+
+  .dark {
+    --background: 0 0% 12%;
+    --foreground: 0 0% 97%;
+
+    --card: 0 0% 16%;
+    --card-foreground: 0 0% 97%;
+
+    --popover: 0 0% 16%;
+    --popover-foreground: 0 0% 97%;
+
+    --primary: 357 93% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 97%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 357 93% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 357 93% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    direction: rtl;
+  }
+
+  [dir="ltr"] {
+    direction: ltr;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent;
+  }
+
+  .btn-red {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-dark {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-all duration-300;
+  }
+}
