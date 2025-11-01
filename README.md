@@ -197,4 +197,3 @@ For questions, support, or business inquiries, please contact Begad Crafts Hub t
 
 ---
 
-**Built with ❤️ using modern web technologies**
